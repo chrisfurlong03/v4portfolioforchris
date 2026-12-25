@@ -8,8 +8,7 @@ const A = ({ href, children }) => (
 
 const TREE = `v4portfolioforchris/
 ├── content/
-│   ├── projects/     ← "Things I've Done"
-│   └── earlier/      ← "Earlier"
+│   └── projects/     ← "Things I've Done"
 ├── pages/            ← homepage, experience, contact
 ├── components/       ← menu, cards, footer
 └── public/images/    ← pictures`;
