@@ -5,7 +5,7 @@ import { EMAIL, GITHUB, LINKEDIN } from "@/lib/site";
 
 const linkClass = "underline underline-offset-2 text-blue-600 hover:italic";
 
-export default function Home({ projects, earlier }) {
+export default function Home({ projects }) {
   return (
     <Layout
       title="Chris Furlong"
@@ -32,12 +32,10 @@ export default function Home({ projects, earlier }) {
       </div>
       <h2 className="pt-8 font-display text-2xl">Things I've Done:</h2>
       <Cards items={projects} />
-      <h2 className="pt-8 font-display text-2xl">Earlier:</h2>
-      <Cards items={earlier} />
     </Layout>
   );
 }
 
 export const getStaticProps = () => ({
-  props: { projects: getCards("projects"), earlier: getCards("earlier") },
+  props: { projects: getCards() },
 });

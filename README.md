@@ -13,7 +13,7 @@ npm run dev
 
 ## Add a project
 
-Add a Markdown file to `content/projects/` (or `content/earlier/`). The file
+Add a Markdown file to `content/projects/`. The file
 name becomes the address, so `my-project.md` is at `/things/done/my-project`.
 
 ```md
@@ -38,6 +38,11 @@ For a card that goes straight to another site, set `external: https://...`
 and leave the write-up empty. Jobs, education and skills are at the top of
 `pages/experience.js`.
 
+## Archived projects
+
+`archive/` holds projects that are not shown on the site. Its README explains how
+to bring one back.
+
 ## Publish
 
 The site is hosted on Vercel, which builds it with its default Next.js
@@ -45,4 +50,4 @@ settings. Pushing to `main` updates the live site, and every other branch gets
 its own preview link.
 
 `vercel.json` redirects two page addresses from the old site. The old project
-addresses are redirected by the small files in `public/things/done/`.
+addresses go to the homepage, using the small files in `public/things/done/`.
