@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.link:hover {
+  font-style: italic;
+}
+
+a:focus-visible {
+  outline: 2px solid black;
+  outline-offset: 3px;
+}
+
+/* Text written in Markdown (content/) */
+.post p {
+  margin-top: 1.25rem;
+}
+.post h2 {
+  font-family: Calistoga, cursive;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  margin-top: 2.5rem;
+}
+.post ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-top: 1rem;
+}
+.post li {
+  margin-top: 0.5rem;
+}
+.post a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post a:hover {
+  font-style: italic;
+}
+
+/* Picture with an offset block of the project's color behind it */
+.captioned {
+  position: relative;
+  isolation: isolate;
+  margin-top: 2rem;
+  padding-bottom: 1rem;
+}
+.captioned::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 3rem;
+  top: 8rem;
+  bottom: 0;
+  width: 80%;
+  background: var(--accent);
+}
+.captioned img {
+  width: 94%;
+}
+.captioned figcaption {
+  font-style: italic;
+  padding: 0.75rem 0 0 3.75rem;
+  max-width: 90%;
+}
+@media (min-width: 768px) {
+  .captioned::after {
+    left: 5rem;
+    top: 6rem;
+  }
+  .captioned img {
+    margin-left: 2rem;
+    width: 80%;
+  }
+  .captioned figcaption {
+    padding-left: 6rem;
+    max-width: 92%;
+  }
+}
