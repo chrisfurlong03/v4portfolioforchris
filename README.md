@@ -40,6 +40,9 @@ and leave the write-up empty. Jobs, education and skills are at the top of
 
 ## Publish
 
-`.github/workflows/deploy.yml` publishes to GitHub Pages on every push to
-`main`. It needs **Settings → Pages → Source** set to **GitHub Actions**.
-After changing the custom domain, run the workflow again.
+The site is hosted on Vercel, which builds it with its default Next.js
+settings. Pushing to `main` updates the live site, and every other branch gets
+its own preview link.
+
+`vercel.json` redirects two page addresses from the old site. The old project
+addresses are redirected by the small files in `public/things/done/`.
