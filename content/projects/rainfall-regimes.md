@@ -3,7 +3,7 @@ order: 2
 title: Mapping Ethiopia's Rainfall Regimes
 summary: Interactive tools for the Ethiopian Meteorological Institute that group places by when their rain falls.
 meta: Project Cirrus, University of Chicago · Python, scikit-learn, tslearn, JAX, xarray, marimo
-img: /images/thumb-regimes.png
+img: /images/thumb-regimes.svg
 color: "#fde68a"
 links:
   - label: Code on GitHub
