@@ -24,7 +24,8 @@ export default function ThingDone({ page }) {
                 href={url}
                 className="underline underline-offset-2 text-blue-600 hover:italic"
               >
-                {label} ↗
+                {label}
+                {url.startsWith("http") && " ↗"}
               </a>
             ))}
           </p>
