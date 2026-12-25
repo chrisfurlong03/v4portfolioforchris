@@ -4,7 +4,7 @@ title: "CrustyDB: Storage and Queries in Rust"
 summary: Building the parts of a database that store records on disk, find them again, and join them together.
 meta: Course project · CMSC 23500, University of Chicago · Winter 2026 · Rust
 img: /images/thumb-crustydb.svg
-color: "#fed7aa"
+color: "#ddd6fe"
 links:
   - label: Code available on request
     url: "mailto:contact@chrisfurlong.work?subject=CrustyDB%20code"
