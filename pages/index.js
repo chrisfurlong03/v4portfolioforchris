@@ -15,8 +15,9 @@ export default function Home({ projects }) {
       <div className="max-w-2xl pt-5">
         <p>
           I study computer science and environmental science at the University of
-          Chicago. Right now I'm a research assistant at Project Cirrus, where I
-          build models that detect the start of the rainy season in Ethiopia.
+          Chicago. Right now I'm a research assistant at the UChicago Data Science 
+          Institute, where I build models that detect the start of the rainy season in 
+          Ethiopia.
         </p>
         <p className="mt-3 flex flex-wrap gap-x-5">
           <a className={linkClass} href={GITHUB}>
@@ -36,6 +37,6 @@ export default function Home({ projects }) {
   );
 }
 
-export const getStaticProps = () => ({
-  props: { projects: getCards() },
+export const getStaticProps = async () => ({
+  props: { projects: await getCards() },
 });

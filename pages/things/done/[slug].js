@@ -36,11 +36,11 @@ export default function ThingDone({ page }) {
   );
 }
 
-export const getStaticPaths = () => ({
-  paths: getPages().map(({ slug }) => ({ params: { slug } })),
+export const getStaticPaths = async () => ({
+  paths: (await getPages()).map(({ slug }) => ({ params: { slug } })),
   fallback: false,
 });
 
-export const getStaticProps = ({ params }) => ({
-  props: { page: getPage(params.slug) },
+export const getStaticProps = async ({ params }) => ({
+  props: { page: await getPage(params.slug) },
 });

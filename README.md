@@ -11,9 +11,29 @@ npm run dev
 
 `npm run build` writes the finished site to `out/`.
 
+## Edit the content
+
+The project write-ups and the experience page are stored in Vercel Blob, not in
+this repository. To change them, work on a local copy in `content/`, which git
+ignores:
+
+```bash
+npm run content:pull   # download into content/, replacing local files
+npm run dev            # shows content/ while you edit; refresh to see changes
+npm run content:push   # upload content/, replacing the stored files
+```
+
+Then redeploy from the Vercel dashboard. The site reads Blob when it is built, so
+a push alone does not change the live site. Neither command deletes files; remove
+a project from the store in the Vercel dashboard. Blob keeps no old versions.
+
+Pulling, pushing and building need `BLOB_READ_WRITE_TOKEN`, in `.env.local` on
+your computer and in the project's environment variables on Vercel. The store is
+public, so don't put private drafts in it.
+
 ## Add a project
 
-Add a Markdown file to `content/projects/`. The file
+Add a Markdown file to `content/projects/`, then push it as above. The file
 name becomes the address, so `my-project.md` is at `/things/done/my-project`.
 
 ```md
@@ -35,8 +55,8 @@ Write-up goes here.
 ```
 
 For a card that goes straight to another site, set `external: https://...`
-and leave the write-up empty. Jobs, education and skills are at the top of
-`pages/experience.js`.
+and leave the write-up empty. Jobs, education and skills are in
+`content/experience.json`.
 
 ## Archived projects
 

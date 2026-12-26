@@ -7,7 +7,7 @@ const Cards = ({ items }) => (
       <li key={slug}>
         <Link
           href={external || `/things/done/${slug}`}
-          className="link w-72 h-24 flex font-serif text-base hover:underline"
+          className="link sm:w-72 h-24 max-w-96 flex font-serif text-base hover:underline"
           style={{ backgroundColor: color }}
         >
           <img

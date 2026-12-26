@@ -5,14 +5,17 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "preview": "npx --yes serve@14 out"
+    "preview": "npx --yes serve@14 out",
+    "content:pull": "node --env-file=.env.local scripts/content.mjs pull",
+    "content:push": "node --env-file=.env.local scripts/content.mjs push"
   },
   "engines": {
-    "node": ">=20.9"
+    "node": ">=22"
   },
   "dependencies": {
     "@fontsource/calistoga": "^5.3.1",
     "@fontsource/trocchi": "^5.3.1",
+    "@vercel/blob": "^3.0.1",
     "gray-matter": "^4.0.3",
     "marked": "^18.4.4",
     "next": "^16.5.3",

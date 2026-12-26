@@ -4,3 +4,5 @@ out/
 .DS_Store
 *.log
 .env*
+# Working copy of the text in Vercel Blob (npm run content:pull)
+/content/
