@@ -7,11 +7,16 @@ const A = ({ href, children }) => (
 );
 
 const TREE = `v4portfolioforchris/
-├── content/
-│   └── projects/     ← "Things I've Done"
 ├── pages/            ← homepage, experience, contact
-├── components/       ← menu, cards, footer
-└── public/images/    ← pictures`;
+├── components/       ← menu, cards, project pages
+├── lib/              ← fetches and publishes the content
+└── editor/           ← where I write, only on my computer
+
+Vercel Blob
+├── experience.json   ← jobs, education, skills
+├── projects/         ← "Things I've Done"
+├── images/           ← pictures
+└── versions/         ← every version I've published`;
 
 export default function AboutSite() {
   return (
@@ -34,9 +39,14 @@ export default function AboutSite() {
         <h2 className="pt-8 font-display text-xl">How this site functions:</h2>
         <p className="mt-2">
           The homepage works like a map. Each project is one text file with its
-          title, color and thumbnail at the top and the write-up below. When
-          the site is built, every file becomes a card on the homepage and a
-          page of its own, so adding a project means adding a file.
+          title, color and thumbnail at the top and the write-up below. Every
+          file becomes a card on the homepage and a page of its own, so adding a
+          project means adding a file.
+        </p>
+        <p className="mt-2">
+          The text and pictures are stored separately from the code. Pages check
+          for new text about once a minute, so I can publish an update from a small editor on
+          my computer without rebuilding the site.
         </p>
         <pre className="mt-4 p-4 bg-gray-100 text-sm overflow-x-auto">
           {TREE}
@@ -44,8 +54,12 @@ export default function AboutSite() {
         <h2 className="pt-8 font-display text-xl">Tools used:</h2>
         <ul className="mt-2 list-disc pl-5">
           <li>
-            <A href="https://nextjs.org/">Next.js</A> turns the files into plain
-            HTML pages.
+            <A href="https://nextjs.org/">Next.js</A> turns the files into web
+            pages.
+          </li>
+          <li>
+            <A href="https://vercel.com/docs/vercel-blob">Vercel Blob</A> stores
+            the text, its past versions and the pictures.
           </li>
           <li>
             <A href="https://tailwindcss.com/">Tailwind CSS</A> makes the site

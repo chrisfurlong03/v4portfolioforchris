@@ -13,34 +13,53 @@ To check the finished site, run `npm run build`, then `npm run preview`.
 
 ## Edit the content
 
-The project write-ups and the experience page are stored in Vercel Blob, not in
-this repository. To change them, work on a local copy in `content/`, which git
-ignores:
+The project write-ups, the experience page and the pictures are stored in Vercel
+Blob, not in this repository. To change them, run `npm run dev` and open
+<http://localhost:3000/edit>.
+
+- **Save draft** keeps your work in `content/drafts/` on this computer only.
+- **Publish** updates the live site within a couple of minutes, with no redeploy.
+- **Versions** lists everything published before. To go back to an old version,
+  choose "Edit this version" and publish it.
+- **Take off site** hides a project and keeps it as a draft.
+
+The editor only exists in `npm run dev`, never on the live site. It needs
+`BLOB_READ_WRITE_TOKEN` in `.env.local`; building the site doesn't.
+
+Add pictures with the upload buttons in the editor. A new one waits in
+`content/drafts/images/` and goes online when you publish something that uses it.
+In the text it is always `/images/<name>`. Pictures are never replaced, so old
+versions keep looking right: a new picture whose name is taken gets a number.
+`images/index.json` in Blob lists them all.
+
+### Versions
+
+Every published version is kept in Blob as `versions/projects/<name>_<date>.md`,
+with the date and time in UTC so the names sort in order.
+`versions/index.json` lists them all, newest first, and `current` is the `id` of
+the one on the site, or `null` if it was taken down.
+
+The store is public. Anyone who knows an address can read what is there, and that
+includes old versions. Drafts are never uploaded.
+
+### Without the editor
+
+`content/` is a copy of what is on the site, which git ignores.
 
 ```bash
-npm run content:pull   # download into content/, replacing local files
-npm run dev            # shows content/ while you edit; refresh to see changes
-npm run content:push   # upload content/, replacing the stored files
+npm run content:pull   # download the live text into content/
+npm run content:push   # publish every changed file in content/
 ```
 
-The live site updates by itself within a couple of minutes; there is no need to
-redeploy. Each page checks for new content at most once a minute, when someone
-visits, and that visitor may still see the old version. Refresh to see the new one.
+If you delete a project's file, `npm run content:push -- --remove` takes it off
+the site. Don't add, change or remove files in the Vercel dashboard, because that
+skips `projects.json` (the list of projects to show) and the lists of versions and
+pictures.
 
-To take a project off the site, delete its file from `content/projects/` and run
-`npm run content:push -- --remove`. Its file stays in the store, unlisted, until
-you delete it in the Vercel dashboard. Add and remove projects with these
-commands, not in the dashboard, because they also update `projects.json`, the
-list of projects to show. Blob keeps no old versions.
+## Project files
 
-Pulling and pushing need `BLOB_READ_WRITE_TOKEN` in `.env.local`. Building the
-site doesn't. The store is public, so don't put private drafts in it. Its address
-is at the top of `lib/content.js`.
-
-## Add a project
-
-Add a Markdown file to `content/projects/`, then push it as above. The file
-name becomes the address, so `my-project.md` is at `/things/done/my-project`.
+The editor writes these for you. Each project is a Markdown file, and its name is
+the address, so `my-project.md` is at `/things/done/my-project`.
 
 ```md
 ---
@@ -62,7 +81,7 @@ Write-up goes here.
 
 For a card that goes straight to another site, set `external: https://...`
 and leave the write-up empty. Jobs, education and skills are in
-`content/experience.json`.
+`experience.json`.
 
 ## Archived projects
 

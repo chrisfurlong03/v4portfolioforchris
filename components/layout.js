@@ -1,7 +1,7 @@
 import Head from "next/head";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
-import { SITE_URL, asset } from "@/lib/site";
+import { SITE_URL, STORE, asset } from "@/lib/site";
 
 const Layout = ({ title, description, path = "", noindex, children }) => (
   <>
@@ -19,7 +19,7 @@ const Layout = ({ title, description, path = "", noindex, children }) => (
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={`${SITE_URL}${path}`} />
-      <meta property="og:image" content={`${SITE_URL}/images/share.png`} />
+      <meta property="og:image" content={`${STORE}/images/share.png`} />
       <meta name="twitter:card" content="summary_large_image" />
     </Head>
     <div className="max-w-[85%] md:max-w-[70%] ml-6 md:ml-40 xl:ml-60 mt-20">

@@ -6,5 +6,5 @@ Projects that are not shown on the site. Nothing in this folder is published.
 - `images/`: the pictures they use
 
 To bring one back, move its `.md` file to `content/projects/`, move its pictures
-to `public/images/`, set `order` to choose its place on the homepage, and run
-`npm run content:push`.
+to `content/drafts/images/`, set `order` to choose its place on the homepage, and run
+`npm run content:push`, or paste it into a new project in the editor.
