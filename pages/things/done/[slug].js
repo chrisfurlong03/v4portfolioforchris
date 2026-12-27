@@ -1,5 +1,5 @@
 import Layout from "@/components/layout";
-import { getPage, getPages } from "@/lib/content";
+import { REFRESH, getPage, getPages } from "@/lib/content";
 
 export default function ThingDone({ page }) {
   const { slug, title, summary, meta, color, links = [], html } = page;
@@ -38,9 +38,13 @@ export default function ThingDone({ page }) {
 
 export const getStaticPaths = async () => ({
   paths: (await getPages()).map(({ slug }) => ({ params: { slug } })),
-  fallback: false,
+  // Projects added after the build get their page on the first visit.
+  fallback: "blocking",
 });
 
-export const getStaticProps = async ({ params }) => ({
-  props: { page: await getPage(params.slug) },
-});
+export async function getStaticProps({ params }) {
+  const page = await getPage(params.slug);
+  return page
+    ? { props: { page }, revalidate: REFRESH }
+    : { notFound: true, revalidate: REFRESH };
+}

@@ -1,6 +1,6 @@
 import Layout from "@/components/layout";
 import Cards from "@/components/cards";
-import { getCards } from "@/lib/content";
+import { REFRESH, getCards } from "@/lib/content";
 import { EMAIL, GITHUB, LINKEDIN } from "@/lib/site";
 
 const linkClass = "underline underline-offset-2 text-blue-600 hover:italic";
@@ -39,4 +39,5 @@ export default function Home({ projects }) {
 
 export const getStaticProps = async () => ({
   props: { projects: await getCards() },
+  revalidate: REFRESH,
 });

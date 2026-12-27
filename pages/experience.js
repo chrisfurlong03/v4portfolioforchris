@@ -1,5 +1,5 @@
 import Layout from "@/components/layout";
-import { getExperience } from "@/lib/content";
+import { REFRESH, getExperience } from "@/lib/content";
 
 const Heading = ({ children }) => (
   <h2 className="pt-8 font-display text-2xl">{children}</h2>
@@ -59,4 +59,5 @@ export default function Experience({ jobs, education, skills, more }) {
 
 export const getStaticProps = async () => ({
   props: await getExperience(),
+  revalidate: REFRESH,
 });

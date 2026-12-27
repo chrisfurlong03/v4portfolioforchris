@@ -1,6 +1,6 @@
 # v4portfolioforchris
 
-My portfolio site. Next.js and Tailwind CSS, exported as plain HTML.
+My portfolio site. Next.js and Tailwind CSS.
 
 ## Run it
 
@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` writes the finished site to `out/`.
+To check the finished site, run `npm run build`, then `npm run preview`.
 
 ## Edit the content
 
@@ -23,13 +23,19 @@ npm run dev            # shows content/ while you edit; refresh to see changes
 npm run content:push   # upload content/, replacing the stored files
 ```
 
-Then redeploy from the Vercel dashboard. The site reads Blob when it is built, so
-a push alone does not change the live site. Neither command deletes files; remove
-a project from the store in the Vercel dashboard. Blob keeps no old versions.
+The live site updates by itself within a couple of minutes; there is no need to
+redeploy. Each page checks for new content at most once a minute, when someone
+visits, and that visitor may still see the old version. Refresh to see the new one.
 
-Pulling, pushing and building need `BLOB_READ_WRITE_TOKEN`, in `.env.local` on
-your computer and in the project's environment variables on Vercel. The store is
-public, so don't put private drafts in it.
+To take a project off the site, delete its file from `content/projects/` and run
+`npm run content:push -- --remove`. Its file stays in the store, unlisted, until
+you delete it in the Vercel dashboard. Add and remove projects with these
+commands, not in the dashboard, because they also update `projects.json`, the
+list of projects to show. Blob keeps no old versions.
+
+Pulling and pushing need `BLOB_READ_WRITE_TOKEN` in `.env.local`. Building the
+site doesn't. The store is public, so don't put private drafts in it. Its address
+is at the top of `lib/content.js`.
 
 ## Add a project
 
@@ -69,5 +75,5 @@ The site is hosted on Vercel, which builds it with its default Next.js
 settings. Pushing to `main` updates the live site, and every other branch gets
 its own preview link.
 
-`vercel.json` redirects two page addresses from the old site. The old project
-addresses go to the homepage, using the small files in `public/things/done/`.
+`vercel.json` redirects two page addresses from the old site, and
+`next.config.mjs` sends the old project addresses to the homepage.
